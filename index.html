@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patient Case Taking Software — Smart Tech Titans</title>
+<style>
+:root{--bg:#edf4f8;--card:#ffffff;--ink:#172033;--muted:#65738b;--line:#d6e2ea;--brand:#1167b1;--brand2:#0b8f83;--danger:#c62828;--shadow:0 12px 35px rgba(17,55,85,.10)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:
+radial-gradient(circle at 10% 10%,rgba(43,132,176,.10),transparent 28%),
+radial-gradient(circle at 90% 20%,rgba(16,185,129,.07),transparent 25%),
+linear-gradient(135deg,#eef6fa 0%,#e7f0f5 48%,#f4f8fa 100%);
+color:var(--ink);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:
+linear-gradient(rgba(27,83,112,.045) 1px,transparent 1px),
+linear-gradient(90deg,rgba(27,83,112,.045) 1px,transparent 1px);
+background-size:34px 34px;z-index:-1}
+header{background:rgba(248,252,254,.94);backdrop-filter:blur(12px);border-bottom:1px solid #cbdde7;position:sticky;top:0;z-index:5}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:800;letter-spacing:.3px}.logo span{color:var(--brand)}
+nav{display:flex;align-items:center;gap:5px;overflow-x:auto}.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{padding:9px 11px;text-decoration:none;color:#42516a;font-size:13px;font-weight:700;white-space:nowrap;border-radius:9px}
+.tab:hover,.tab.active{background:#eef5ff;color:#1565d8}
+main{max-width:1180px;margin:auto;padding:28px 20px 60px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:stretch}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.heroText{padding:34px}.eyebrow{color:var(--brand);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:42px;line-height:1.05;margin:10px 0 14px}.lead{color:var(--muted);font-size:17px;line-height:1.6}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.badge{padding:7px 10px;border-radius:999px;background:#eef5ff;color:#1958ad;font-size:12px;font-weight:700}
+.demo{padding:24px;background:linear-gradient(145deg,#082f52,#1167b1 55%,#0b8f83);color:#fff;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.15)}.demo:after{content:"AI";position:absolute;right:-15px;bottom:-40px;font-size:180px;font-weight:900;opacity:.07}
+.demo h3{margin-top:0}.stat{font-size:38px;font-weight:800}.small{font-size:12px;opacity:.82}
+.section{margin-top:24px}.sectionTitle{display:flex;align-items:end;justify-content:space-between;margin-bottom:12px}.sectionTitle h2{margin:0}.sectionTitle p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:20px}.card h3{margin:0 0 8px}.card p{color:var(--muted);line-height:1.5;font-size:14px}
+.workspace{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px}.controls{padding:20px}.transcript{min-height:145px;width:100%;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit}
+button{border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer}.primary{background:var(--brand);color:#fff}.secondary{background:#edf3fa;color:#27405f}.danger{background:#fff0f0;color:var(--danger)}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;font-weight:700;color:#506078}.field input,.field select{padding:11px;border:1px solid var(--line);border-radius:10px}
+.report{padding:20px}.reportHeader{display:flex;justify-content:space-between;gap:12px;align-items:start}.status{padding:6px 9px;border-radius:999px;background:#eaf8f3;color:#11755e;font-size:12px;font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.kpi{padding:13px;background:#f7f9fc;border-radius:12px}.kpi b{display:block;font-size:20px}.kpi span{font-size:11px;color:var(--muted)}
+.reportBox{border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:12px}.reportBox h4{margin:0 0 8px}.reportBox p,.reportBox li{font-size:14px;line-height:1.55;color:#435169}
+.notice{padding:11px 13px;background:#fff8e6;border:1px solid #f2dfaa;border-radius:10px;color:#73550b;font-size:12px}
+footer{max-width:1180px;margin:auto;padding:25px 20px;color:#718096;font-size:12px}
+@media(max-width:850px){.hero,.workspace{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}.nav{align-items:flex-start;flex-direction:column}.tabs{width:100%}}
+@media print{
+ body{background:#fff!important;color:#111}
+ body:before,header,main>section:not(#doctorDocument),footer{display:none!important}
+ #doctorDocument{display:block!important;margin:0!important;padding:0!important}
+ #doctorDocumentCard{display:block!important;box-shadow:none!important;border:0!important}
+ .doctor-doc{font-family:Arial,sans-serif}
+ .reportBox{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">SMART TECH <span>TITANS</span></div><nav class="tabs">
+<a class="tab active" href="#dashboard">Dashboard</a>
+<a class="tab" href="#capture">Case Capture</a>
+<a class="tab" href="#report">AI Report</a>
+<a class="tab" href="#documents">Documents</a>
+<a class="tab" href="#vitals">Vitals</a>
+<a class="tab" href="#medications">Medicines</a>
+<a class="tab" href="#timeline">Timeline</a>
+<a class="tab" href="#doctor">Doctor View</a>
+</nav></div></header>
+
+<main>
+<section class="hero">
+<div class="panel heroText">
+<div class="eyebrow">Smart India Hackathon 2026 · SIH26047</div>
+<h1>Patient Case Taking Software</h1>
+<p class="lead">AI-powered multilingual case-taking and health timeline: capture the patient's story once, structure it automatically, and present a concise case view to the doctor.</p>
+<div class="badges"><span class="badge">MED TECH</span><span class="badge">SOFTWARE</span><span class="badge">Speech-to-text</span><span class="badge">OCR-ready</span><span class="badge">AI structuring</span><span class="badge">Wearable timeline</span></div>
+</div>
+<div class="panel demo"><h3>Hospital Server • Live Prototype</h3><div class="stat">1 → 1 → 1</div><div style="display:flex;gap:7px;align-items:center;margin:10px 0;font-size:12px"><span style="width:8px;height:8px;border-radius:50%;background:#63e6be;box-shadow:0 0 10px #63e6be"></span> Server online</div><div>Patient story → AI case → Doctor view</div><p class="small">Demo runs locally in your browser. Voice recognition uses the browser's Web Speech API when supported.</p></div>
+</section>
+
+
+<section class="section" id="dashboard">
+<div class="sectionTitle"><h2>Dashboard</h2><p>Patient case-taking command center</p></div>
+<div class="grid">
+<div class="card"><h3>👤 Patient</h3><p><b id="dashPatient">No patient selected</b><br><span id="dashAge">Age —</span></p></div>
+<div class="card"><h3>📝 Case Status</h3><p><b id="dashStatus">Not started</b><br>Speech/text capture ready</p></div>
+<div class="card"><h3>🤖 AI Processing</h3><p><b>Ready</b><br>Structure → review → doctor</p></div>
+<div class="card"><h3>❤️ Latest Vitals</h3><p>Heart rate: <b>—</b><br>SpO₂: <b>—</b><br>Temperature: <b>—</b></p></div>
+<div class="card"><h3>📄 Documents</h3><p><b>0</b> documents attached<br>OCR workspace ready</p></div>
+<div class="card"><h3>🔐 Privacy</h3><p>Consent-based sharing<br>Role-based access<br>Audit trail concept</p></div>
+</div>
+</section>
+
+<section class="section" id="capture">
+<div class="sectionTitle"><h2>1. Patient case capture</h2><p>Speak naturally or type/edit the transcript before generating the report.</p></div>
+<div class="workspace">
+<div class="card controls">
+<div class="field"><label>Patient name</label><input id="patient" placeholder="e.g. Ravi Kumar"></div>
+<div class="field"><label>Age</label><input id="age" type="number" placeholder="45"></div>
+<div class="field"><label>Preferred language</label><select id="lang"><option value="en-IN">English</option><option value="ta-IN">தமிழ் (Tamil)</option><option value="hi-IN">हिन्दी (Hindi)</option><option value="ml-IN">Malayalam</option><option value="te-IN">Telugu</option></select></div>
+<div class="row"><button class="primary" id="start">🎙 Start speech</button><button class="danger" id="stop">■ Stop</button><button class="secondary" id="clear">Clear</button></div>
+<div id="voiceState" class="notice">Ready. Click Start speech and speak the patient's history.</div>
+</div>
+<div class="card controls">
+<label style="font-size:12px;font-weight:800">Live transcript</label>
+<textarea id="transcript" class="transcript" placeholder="Example: I have had fever for three days, cough since yesterday, and I am allergic to penicillin..."></textarea>
+<div class="row"><button class="primary" id="generate">✨ Generate AI case report</button><button class="secondary" id="sample">Load sample</button></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="report">
+<div class="sectionTitle"><h2>2. AI-generated patient case</h2><p>Structured from the transcript for clinician review.</p></div>
+<div class="card report">
+<div class="reportHeader"><div><h3 id="reportTitle">No case generated</h3><div id="reportMeta" class="small" style="color:#65738b"></div></div><span class="status">Human review required</span></div>
+<div class="kpis"><div class="kpi"><b id="symptomCount">0</b><span>Symptoms detected</span></div><div class="kpi"><b id="duration">—</b><span>Duration</span></div><div class="kpi"><b id="allergy">Unknown</b><span>Allergy signal</span></div><div class="kpi"><b id="meds">0</b><span>Medicines mentioned</span></div></div>
+<div class="reportBox"><h4>Chief complaint</h4><p id="complaint">Generate a report to see the structured case.</p></div>
+<div class="reportBox"><h4>History & extracted findings</h4><ul id="findings"><li>Waiting for patient input.</li></ul></div>
+<div class="reportBox"><h4>Doctor review prompts</h4><ul id="prompts"><li>Confirm extracted information with the patient.</li><li>Do not treat this prototype output as a diagnosis.</li></ul></div>
+</div>
+</section>
+
+
+<section class="section" id="documents">
+<div class="sectionTitle"><h2>Documents & OCR</h2><p>Upload old prescriptions and reports for future OCR integration.</p></div>
+<div class="workspace">
+<div class="card controls">
+<h3>Upload documents</h3>
+<input id="docInput" type="file" multiple accept=".pdf,.jpg,.jpeg,.png">
+<div id="docList" class="reportBox"><p>No documents selected.</p></div>
+</div>
+<div class="card controls">
+<h3>Document extraction</h3>
+<p class="small" style="color:#65738b">Prototype area for OCR → structured fields → human confirmation.</p>
+<div class="notice">Extracted information should be verified before it becomes part of the clinical record.</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="vitals">
+<div class="sectionTitle"><h2>Vitals & Wearable Monitoring</h2><p>Prototype view for the wearable-data concept in your project.</p></div>
+<div class="grid">
+<div class="card"><h3>❤️ Heart Rate</h3><p class="stat" style="font-size:30px">— <span class="small">bpm</span></p></div>
+<div class="card"><h3>🫁 SpO₂</h3><p class="stat" style="font-size:30px">— <span class="small">%</span></p></div>
+<div class="card"><h3>🌡 Temperature</h3><p class="stat" style="font-size:30px">— <span class="small">°C</span></p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Monitoring connection</h3><p>Wearable API integration placeholder. In the proposed system, longitudinal wearable information is brought into the case-taking workflow rather than kept as a separate system.</p><button class="secondary">Connect wearable (demo)</button></div>
+</section>
+
+<section class="section" id="medications">
+<div class="sectionTitle"><h2>Medicines & Allergies</h2><p>Review medication and allergy information extracted from the case.</p></div>
+<div class="grid">
+<div class="card"><h3>💊 Current medicines</h3><ul id="medicineList"><li>Not yet extracted.</li></ul></div>
+<div class="card"><h3>⚠️ Allergies</h3><p id="allergyPanel">Not yet extracted.</p></div>
+<div class="card"><h3>🩺 Doctor confirmation</h3><p>Confirm the medication and allergy list directly with the patient before clinical use.</p></div>
+</div>
+</section>
+
+<section class="section" id="doctor">
+<div class="sectionTitle"><h2>Doctor View</h2><p>Concise context for clinical review.</p></div>
+<div class="card report">
+<div class="reportHeader"><div><h3 id="doctorName">No patient case</h3><div id="doctorSummary" class="small" style="color:#65738b">Generate a case report first.</div></div><div class="row"><span class="status">Review before use</span><button class="primary" id="createDoctorDoc">📄 Create Doctor Document</button><button class="secondary" id="printDoctorDoc">🖨 Print / Save PDF</button></div></div>
+<div class="reportBox"><h4>Quick summary</h4><p id="doctorQuick">No structured case available.</p></div>
+<div class="reportBox"><h4>Important review items</h4><ul><li>Verify patient identity and history.</li><li>Confirm allergies and medicines.</li><li>Review source documents and vitals.</li><li>Make clinical decisions independently from the prototype.</li></ul></div>
+</div>
+</section>
+
+<section class="section" id="timeline">
+<div class="sectionTitle"><h2>3. Health timeline</h2><p>Prototype view for longitudinal data and follow-up context.</p></div>
+<div class="grid">
+<div class="card"><h3>Today</h3><p id="todayEvent">Case captured from patient speech.</p></div>
+<div class="card"><h3>30-day trend</h3><p>Wearable/API integration placeholder for future structured vitals and trends.</p></div>
+<div class="card"><h3>Documents</h3><p>OCR-ready area for old prescriptions and reports, with human confirmation before saving.</p></div>
+</div>
+</section>
+</main>
+
+<section class="section" id="doctorDocument">
+<div class="sectionTitle"><h2>Doctor Document</h2><p>Final structured document generated from the patient's captured case.</p></div>
+<div class="card" id="doctorDocumentCard" style="display:none">
+<div id="doctorDocumentContent" class="doctor-doc">
+<div style="display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #d6e2ea;padding-bottom:14px">
+<div><h2 style="margin:0;color:#1167b1">PATIENT CASE REPORT</h2><p style="margin:5px 0;color:#65738b">AI-assisted clinical documentation • Doctor review required</p></div>
+<div style="text-align:right;font-size:12px;color:#65738b"><b>SMART TECH TITANS</b><br>Patient Case Taking Software</div>
+</div>
+<div class="reportBox"><h4>Patient Information</h4><p id="docPatient">—</p></div>
+<div class="reportBox"><h4>Chief Complaint</h4><p id="docComplaint">—</p></div>
+<div class="reportBox"><h4>History & Extracted Findings</h4><ul id="docFindings"><li>—</li></ul></div>
+<div class="reportBox"><h4>Medicines & Allergies</h4><p id="docMeds">—</p><p id="docAllergy">—</p></div>
+<div class="reportBox"><h4>Doctor Review Notes</h4><ul>
+<li>Verify all extracted information with the patient.</li>
+<li>Review original transcript and uploaded documents where applicable.</li>
+<li>Confirm medicines, allergies, symptoms and duration before clinical decisions.</li>
+<li>This document is an AI-assisted documentation aid and is not a diagnosis or prescription.</li>
+</ul></div>
+<div style="margin-top:18px;padding-top:12px;border-top:1px solid #dce4ef;font-size:11px;color:#718096">
+Generated by Patient Case Taking Software. AI output requires qualified clinical review.
+</div>
+</div>
+</div>
+</section>
+
+<footer>Prototype aligned to the supplied SIH concept. Security concepts: consent-based sharing, role-based access, encryption and audit trail. This demo does not diagnose or prescribe.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let recognition=null, listening=false;
+
+function setupSpeech(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){
+   $('voiceState').textContent="Speech recognition is not available in this browser. Use Chrome/Edge over HTTPS or localhost, or type the transcript.";
+   $('start').disabled=true;
+   return;
+ }
+ recognition=new SR();
+ recognition.continuous=true;
+ recognition.interimResults=true;
+ recognition.maxAlternatives=1;
+
+ recognition.onstart=()=>{
+   listening=true;
+   $('start').textContent="🎙 Listening…";
+   $('start').disabled=true;
+   $('stop').disabled=false;
+   $('voiceState').textContent="Listening… speak clearly. Your words will appear below.";
+ };
+ recognition.onend=()=>{
+   listening=false;
+   $('start').textContent="🎙 Start speech";
+   $('start').disabled=false;
+   $('stop').disabled=true;
+   if($('voiceState').textContent.startsWith("Listening")) $('voiceState').textContent="Speech capture stopped.";
+ };
+ recognition.onerror=e=>{
+   listening=false;
+   $('start').disabled=false;
+   $('stop').disabled=true;
+   const messages={
+     "not-allowed":"Microphone permission was denied. Allow microphone access in browser settings and try again.",
+     "service-not-allowed":"Speech service is blocked. Try Google Chrome with an internet connection.",
+     "no-speech":"No speech was detected. Tap Start and speak again.",
+     "audio-capture":"No microphone was found or it is being used by another app.",
+     "network":"Speech recognition needs an internet connection in this browser.",
+     "aborted":"Speech recognition was stopped."
+   };
+   $('voiceState').textContent="⚠ "+(messages[e.error]||("Speech error: "+e.error));
+ };
+ recognition.onresult=e=>{
+   let finalText="", interim="";
+   for(let i=e.resultIndex;i<e.results.length;i++){
+     const t=e.results[i][0].transcript;
+     if(e.results[i].isFinal) finalText+=t+" ";
+     else interim+=t;
+   }
+   if(finalText.trim()){
+     const current=$('transcript').value.trim();
+     $('transcript').value=(current?current+" ":"")+finalText.trim();
+     $('transcript').dispatchEvent(new Event("input"));
+   }
+   $('voiceState').textContent=interim ? "Listening: "+interim : "Listening…";
+ };
+}
+
+document.querySelectorAll(".tab").forEach(tab=>{
+ tab.addEventListener("click",()=>{
+   document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+   tab.classList.add("active");
+ });
+});
+$("docInput").addEventListener("change",()=>{
+ const files=[...$("docInput").files];
+ $("docList").innerHTML=files.length ? files.map(f=>`<div style="padding:8px 0;border-bottom:1px solid #dce4ef">📄 ${f.name} <span class="small">(${Math.round(f.size/1024)} KB)</span></div>`).join("") : "<p>No documents selected.</p>";
+});
+
+setupSpeech();
+$('stop').disabled=true;
+$('start').onclick=()=>{
+ if(!recognition){
+   $('voiceState').textContent="Speech recognition is unavailable. Please use Chrome/Edge or type manually.";
+   return;
+ }
+ recognition.lang=$('lang').value || "en-IN";
+ try{recognition.start();}catch(e){
+   $('voiceState').textContent="Microphone is already starting. Please wait a moment and try again.";
+ }
+};
+$('stop').onclick=()=>{
+ if(recognition&&listening) recognition.stop();
+};
+$('clear').onclick=()=>{$('transcript').value="";$('voiceState').textContent="Ready. Click Start speech and speak the patient's history.";};
+$('sample').onclick=()=>{$('patient').value="Ravi Kumar";$('age').value=45;$('lang').value="en-IN";$('transcript').value="I have had fever for three days with cough since yesterday. I feel tired and have mild headache. I am allergic to penicillin. I currently take paracetamol occasionally. No chest pain or breathing difficulty.";};
+
+function extract(text){
+ const t=text.toLowerCase();
+ const symptoms=["fever","cough","headache","pain","tired","fatigue","vomiting","diarrhea","breathlessness","breathing difficulty","dizziness","cold","nausea"];
+ const found=symptoms.filter(x=>t.includes(x));
+ const allergy=t.includes("allerg")? (t.match(/allerg[^.]*[.]/i)||["Allergy mentioned; confirm the substance"])[0] : "No allergy stated";
+ const meds=["paracetamol","acetaminophen","ibuprofen","aspirin","antibiotic","amoxicillin"];
+ const medFound=meds.filter(x=>t.includes(x));
+ const dur=(t.match(/(\\d+)\\s*(day|days|week|weeks|month|months)/i)||[]).slice(1,3).join(" ");
+ return {found,allergy,medFound,dur};
+}
+
+function createDoctorDocument(){
+ const name=$('patient').value.trim()||"Unnamed patient";
+ const age=$('age').value||"—";
+ const text=$('transcript').value.trim();
+ if(!text){alert("Please capture or enter the patient's case first.");return;}
+ const e=extract(text);
+
+ $('docPatient').textContent=`Name: ${name}  |  Age: ${age}  |  Generated: ${new Date().toLocaleString()}`;
+ $('docComplaint').textContent=e.found.length?e.found.join(", "):"No symptom keywords detected; review transcript.";
+ $('docFindings').innerHTML="";
+ const items=e.found.map(x=>"Symptom reported: "+x);
+ items.push(e.dur?"Duration mentioned: "+e.dur:"Duration: not stated");
+ items.push("Original patient statement retained in the case transcript.");
+ items.forEach(x=>{const li=document.createElement("li");li.textContent=x;$('docFindings').appendChild(li);});
+ $('docMeds').textContent=e.medFound.length?"Medicines mentioned: "+e.medFound.join(", "):"Medicines mentioned: none detected";
+ $('docAllergy').textContent=e.allergy==="No allergy stated"?"Allergies: not stated by patient":"Allergy signal: "+e.allergy;
+
+ $('doctorDocumentCard').style.display="block";
+ $('doctorDocument').scrollIntoView({behavior:"smooth"});
+}
+
+$('createDoctorDoc').onclick=createDoctorDocument;
+$('printDoctorDoc').onclick=()=>{
+ if($('doctorDocumentCard').style.display==="none") createDoctorDocument();
+ setTimeout(()=>window.print(),300);
+};
+
+$('generate').onclick=()=>{
+ const text=$('transcript').value.trim();
+ if(!text){alert("Please speak or enter a patient history first.");return;}
+ const e=extract(text), name=$('patient').value.trim()||"Unnamed patient", age=$('age').value||"—";
+ $('reportTitle').textContent=name;
+ $('reportMeta').textContent=`Age ${age} · Generated ${new Date().toLocaleString()}`;
+ $('symptomCount').textContent=e.found.length;
+ $('duration').textContent=e.dur||"Not stated";
+ $('allergy').textContent=e.allergy==="No allergy stated"?"None stated":"Review";
+ $('meds').textContent=e.medFound.length;
+ $('complaint').textContent=e.found.length?e.found.join(", "):"No symptom keywords detected; review the transcript.";
+ $('findings').innerHTML="";
+ [...e.found.map(x=>"Symptom: "+x), e.allergy==="No allergy stated"?"Allergies: not stated":e.allergy, e.medFound.length?"Medicines mentioned: "+e.medFound.join(", "):"Medicines: not stated"].forEach(x=>{let li=document.createElement("li");li.textContent=x;$('findings').appendChild(li)});
+ $('prompts').innerHTML="<li>Verify symptoms, onset, duration and severity with the patient.</li><li>Confirm allergies and current medicines directly before clinical decisions.</li><li>Review uploaded documents and longitudinal data when available.</li><li>Prototype output is a documentation aid, not a diagnosis.</li>";
+ $('todayEvent').textContent=`${name}: case captured and structured from speech/text.`;
+ $('dashPatient').textContent=name;
+ $('dashAge').textContent=`Age ${age}`;
+ $('dashStatus').textContent="AI report generated";
+ $('doctorName').textContent=name;
+ $('doctorSummary').textContent=`Age ${age} · Structured case generated ${new Date().toLocaleString()}`;
+ $('doctorQuick').textContent=e.found.length ? `Reported symptoms: ${e.found.join(", ")}. Duration: ${e.dur||"not stated"}. Allergy signal: ${e.allergy==="No allergy stated"?"none stated":"review required"}.` : "No symptom keywords detected. Review the original transcript.";
+ $('medicineList').innerHTML=e.medFound.length ? e.medFound.map(x=>`<li>${x}</li>`).join("") : "<li>No medicines mentioned.</li>";
+ $('allergyPanel').textContent=e.allergy;
+ $('report').scrollIntoView({behavior:"smooth"});
+};
+</script>
+</body></html>
